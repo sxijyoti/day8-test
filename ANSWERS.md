@@ -133,10 +133,24 @@ Right, because reference type decides what compiles and the actual object type d
 - Yes, because of `m != highest`, it returns 60. 60 is the better answer when we want the second highest distinct score rather than a duplicate of the top mark.
 -  Each swap fixes two elements at once from front and back. If the loop runs all the way to the end, it swaps every pair a second time and puts the array right back to its original order.
 
-### PART 3
+# PART 3
 - Since phone is used to identify who the customer is, letting it change later would mess up their past bookings and make them impossible to find when checking tickets.
 - It counts 2 because ticketsFor uses `.equals()`, which checks if the phone numbers match. Using `==` would only check if they are the exact same object in memory, so it would only count 1.
 - Collections like `HashSet` use `hashCode()` first to quickly find where an object is stored, and only then check `equals()`. Without overriding both, Java might treat the same customer as two different people.
 - A plain Ticket doesn't have a real type or price, so making it abstract ensures only actual tickets like Regular, Premium, Recliner, or Student can be created.
 - A seat already being taken is a normal thing that can happen during booking, so Java requires handling it with a checked exception. Passing a seat number that doesn't exist is just a mistake in the input/code, so unchecked makes more sense.
 - Only RegularTicket needs to be changed. Since StudentTicket uses super.price() to get the regular price and perform operations
+
+# PART 4
+
+- This helps us keep main clean and stable. In real team, this can be used to test multiple features on different branches async without breaking the deployed or stable code on `main`
+
+- 3 on my test branch and 2 on main branch. This will becom 4 on test branch after committing Part 4 answers
+```
+└─ ❯ git log --oneline
+feb2c4d (HEAD -> test-saijyoti, origin/test-saijyoti) Part 3: movie ticket booking
+0b54841 Part 2: bill and marks
+00b0c29 Part 1: predictions and reasoning
+bc74335 (origin/main, origin/HEAD, main) initial commit with README.md
+f1340a8 Initial commit
+```
