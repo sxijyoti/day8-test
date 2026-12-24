@@ -126,9 +126,17 @@ Right, because reference type decides what compiles and the actual object type d
 # PART 2
 ## A1. Electricity bill
 - Because the rates work in slabs, so only the units inside each range get that range's rate (For 350 units: the first 100 are free, the next 100 are Rs 2.25 and only the remaining are Rs 4.50). My code subtracts the previous slab limit so each unit is only charged once in its own bracket
-- When you need to reuse the bill value later like adding taxes
+- When we need to reuse the bill value later like adding taxes
 
 ## A2. Marks analysis
 - They did integer division without changign to `double` first, which dropped the `.86` before storing it in the `double` variable.
-- Yes, because of `m != highest`, it returns 60. 60 is the better answer when you want the second highest distinct score rather than a duplicate of the top mark.
+- Yes, because of `m != highest`, it returns 60. 60 is the better answer when we want the second highest distinct score rather than a duplicate of the top mark.
 -  Each swap fixes two elements at once from front and back. If the loop runs all the way to the end, it swaps every pair a second time and puts the array right back to its original order.
+
+### PART 3
+- Since phone is used to identify who the customer is, letting it change later would mess up their past bookings and make them impossible to find when checking tickets.
+- It counts 2 because ticketsFor uses `.equals()`, which checks if the phone numbers match. Using `==` would only check if they are the exact same object in memory, so it would only count 1.
+- Collections like `HashSet` use `hashCode()` first to quickly find where an object is stored, and only then check `equals()`. Without overriding both, Java might treat the same customer as two different people.
+- A plain Ticket doesn't have a real type or price, so making it abstract ensures only actual tickets like Regular, Premium, Recliner, or Student can be created.
+- A seat already being taken is a normal thing that can happen during booking, so Java requires handling it with a checked exception. Passing a seat number that doesn't exist is just a mistake in the input/code, so unchecked makes more sense.
+- Only RegularTicket needs to be changed. Since StudentTicket uses super.price() to get the regular price and perform operations
