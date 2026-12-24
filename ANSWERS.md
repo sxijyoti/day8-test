@@ -122,3 +122,13 @@ Actual output(after fixing):
 Woof
 ```
 Right, because reference type decides what compiles and the actual object type decides which overridden method runs.
+
+# PART 2
+## A1. Electricity bill
+- Because the rates work in slabs, so only the units inside each range get that range's rate (For 350 units: the first 100 are free, the next 100 are Rs 2.25 and only the remaining are Rs 4.50). My code subtracts the previous slab limit so each unit is only charged once in its own bracket
+- When you need to reuse the bill value later like adding taxes
+
+## A2. Marks analysis
+- They did integer division without changign to `double` first, which dropped the `.86` before storing it in the `double` variable.
+- Yes, because of `m != highest`, it returns 60. 60 is the better answer when you want the second highest distinct score rather than a duplicate of the top mark.
+-  Each swap fixes two elements at once from front and back. If the loop runs all the way to the end, it swaps every pair a second time and puts the array right back to its original order.
